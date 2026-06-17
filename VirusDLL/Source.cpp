@@ -3,17 +3,21 @@
 #include <winerror.h>
 #include <psapi.h>
 
+
+// Функция, выполняемая при инъекции.
 void Attack()
 {
     char szProcessName[128];
+    // Получает имя текущего процесса.
     GetModuleBaseNameA(GetCurrentProcess(), NULL, szProcessName, sizeof(szProcessName));
+    // Показывает MessageBox с ним в заголовке.
     MessageBoxA(NULL, "BOOM!", szProcessName, MB_OK);
 }
 
 BOOL WINAPI DllMain(
-    HINSTANCE hinstDLL,  // handle to DLL module
-    DWORD fdwReason,     // reason for calling function
-    LPVOID lpvReserved)  // reserved
+    HINSTANCE hinstDLL,  // handle to DLL module (дескриптор модуля DLL)
+    DWORD fdwReason,     // reason for calling function (причина вызова)
+    LPVOID lpvReserved)  // reserved (зарезервировано)
 {
     // Perform actions based on the reason for calling.
     switch (fdwReason)
